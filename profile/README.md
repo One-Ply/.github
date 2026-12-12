@@ -19,7 +19,7 @@ Each round we write one Python trader, backtest it, analyse it on our team site 
    Answer its questions (Enter accepts the defaults). When your browser opens the team site, sign in with GitHub and paste the token it shows back into the window.
 3. **Open a new terminal** in the `imc-prosperity-5` folder and type `willy`. You'll see every command.
 
-Stuck? Ask in Discord with a screenshot of the error.
+Stuck? Run `willy run doctor`: it checks everything and says what to fix. Still stuck? Post a screenshot of it in Discord.
 
 ## Every day
 
@@ -29,6 +29,7 @@ Stuck? Ask in Discord with a screenshot of the error.
 | start a new trader | `willy run new r1_my_idea` |
 | backtest it (then it asks to share it with the team) | `willy run bt traders/r1_my_idea.py 1` |
 | look at results and market data | `willy site` |
+| check your setup when something breaks | `willy run doctor` |
 | see every command | `willy` |
 
 ## How we play a round
@@ -44,7 +45,7 @@ Stuck? Ask in Discord with a screenshot of the error.
 | Repo / site | What |
 |---|---|
 | [imc-prosperity-5](https://github.com/One-Ply/imc-prosperity-5) | the code: traders, notebooks, the `willy` tool |
-| [prosperity-research](https://github.com/One-Ply/prosperity-research) | reading: the primer (start here), microstructure research, round notes, links |
+| [prosperity-research](https://github.com/One-Ply/prosperity-research) | reading: the primer (start here), the step-by-step round workflow, microstructure research, round notes, links |
 | [prosperity-vis](https://github.com/One-Ply/prosperity-vis) | the analysis site's code |
 | [team site](https://prosperity-oneply.duckdns.org) | every backtest and round's data, with charts and analytics (GitHub sign-in) |
 | Discord | chat; new backtests, data and site updates are posted automatically |
