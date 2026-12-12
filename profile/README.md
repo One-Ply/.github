@@ -45,7 +45,7 @@ Stuck? Run `willy run doctor`: it checks everything and says what to fix. Still 
 | Repo / site | What |
 |---|---|
 | [imc-prosperity-5](https://github.com/One-Ply/imc-prosperity-5) | the code: traders, notebooks, the `willy` tool |
-| [prosperity-research](https://github.com/One-Ply/prosperity-research) | reading: the primer (start here), the step-by-step round workflow, microstructure research, round notes, links |
+| [prosperity-research](https://github.com/One-Ply/prosperity-research) | reading: the primer (start here), the round workflow, notes on the best past write-ups, a deep-dive course (fair value, filters, market making and Avellaneda–Stoikov, econometrics, stat arb, options, overfitting), round notes |
 | [prosperity-vis](https://github.com/One-Ply/prosperity-vis) | the analysis site's code |
 | [team site](https://prosperity-oneply.duckdns.org) | every backtest and round's data, with charts and analytics (GitHub sign-in) |
 | Discord | chat; new backtests, data and site updates are posted automatically |
