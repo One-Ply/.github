@@ -3,23 +3,26 @@
 Our team for [IMC Prosperity](https://prosperity.imc.com): a 5-round algorithmic + manual trading competition.
 Each round we write one Python trader, backtest it, analyse it on our team site and submit.
 
-## Get set up (once, about 5 minutes)
+## Get set up (once, about 10 minutes, no tech knowledge needed)
 
-1. **Accept the One-Ply invite** on GitHub (check your email or [github.com/One-Ply](https://github.com/One-Ply)).
-2. **Run one command.** It installs everything (Git, Python via uv, our `willy` tool), downloads the team repos and connects you to the team site.
+1. **Accept two invites** (check your email):
+   - **GitHub:** join the One-Ply organisation ([github.com/One-Ply](https://github.com/One-Ply)).
+   - **Tailscale:** join the team network. Sign in **with GitHub** when it asks.
+2. **Paste one line** and wait. It installs everything (Git, Python, Tailscale, VS Code, our `willy`
+   tool), connects you to the team network, downloads our repos and checks it all works. No questions.
 
-   **Windows:** open **PowerShell** (Start menu → type "PowerShell") and paste:
+   **Windows:** Start menu → type **PowerShell** → Enter → paste:
    ```powershell
-   irm https://prosperity-oneply.duckdns.org/install.ps1 | iex
+   irm https://raw.githubusercontent.com/One-Ply/.github/main/install.ps1 | iex
    ```
-   **Mac:** open **Terminal** and paste:
+   **Mac:** open **Terminal** → paste:
    ```bash
-   bash -c "$(curl -fsSL https://prosperity-oneply.duckdns.org/install.sh)"
+   curl -fsSL https://raw.githubusercontent.com/One-Ply/.github/main/install.sh | bash
    ```
-   Answer its questions (Enter accepts the defaults). When your browser opens the team site, sign in with GitHub and paste the token it shows back into the window.
-3. **Open a new terminal** in the `imc-prosperity-5` folder and type `willy`. You'll see every command.
+   Click **Yes** / **Allow** / **Log in** whenever a window asks. When it says **All set!**, VS Code and
+   the team site open by themselves.
 
-Stuck? Run `willy run doctor`: it checks everything and says what to fix. Still stuck? Post a screenshot of it in Discord.
+Stuck? Run `willy run doctor`: it says exactly what to fix. Still stuck? Post a screenshot in Discord.
 
 ## Every day
 
@@ -47,7 +50,7 @@ Stuck? Run `willy run doctor`: it checks everything and says what to fix. Still 
 | [imc-prosperity-5](https://github.com/One-Ply/imc-prosperity-5) | the code: traders, notebooks, the `willy` tool |
 | [prosperity-research](https://github.com/One-Ply/prosperity-research) | reading: the primer (start here), the round workflow, notes on the best past write-ups, a deep-dive course (fair value, filters, market making and Avellaneda–Stoikov, econometrics, stat arb, options, overfitting), round notes |
 | [prosperity-vis](https://github.com/One-Ply/prosperity-vis) | the analysis site's code |
-| [team site](https://prosperity-oneply.duckdns.org) | every backtest and round's data, with charts and analytics (GitHub sign-in) |
+| [team site](https://prosperity.tailb04e6a.ts.net) | every backtest and round's data, with charts and analytics (only on the team network: Tailscale on) |
 | Discord | chat; new backtests, data and site updates are posted automatically |
 
 ## Ground rules
