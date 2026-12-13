@@ -69,7 +69,11 @@ were all on the same Wi-Fi, from anywhere: home, uni, a café.
 ### For admins: inviting someone
 
 1. Go to [login.tailscale.com](https://login.tailscale.com) → **Users** → **Invite users**.
-2. Enter their email (or copy the invite link and send it in Discord).
+2. Either **enter their email**, or use the **Copy invite link** tab (role: Member) → **Generate & copy invite
+   link** and send it in Discord. Make **one link per person**.
+   - Unused invite links **expire after 30 days**; there's no setting to make them last longer. Just make a
+     new one when needed. Emailed invites can be resent from **Users** (filter `status:invited`).
+   - **Once someone has joined, their access doesn't expire.** Only the unused invite does.
 3. When they've joined, they appear under **Users**, and their laptops under **Machines** (with an owner
    column). Remove someone from **Users**, and remove a device from **Machines** → ⋯ → Remove.
 
