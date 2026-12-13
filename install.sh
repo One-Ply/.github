@@ -78,7 +78,7 @@ uv tool install --editable . --force -q >/dev/null 2>&1
 uv tool update-shell >/dev/null 2>&1 || true
 uv sync -q
 have willy && ok "willy installed" || warn "willy installed; it works in a NEW Terminal"
-"$HOME/.local/bin/willy" run worker --autostart on >/dev/null 2>&1 && ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy run worker --stop)"
+"$HOME/.local/bin/willy" run worker --autostart on >/dev/null 2>&1 && ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy worker --stop)"
 
 step 6 "VS Code (editor) and its Python + Jupyter extensions"
 if [ "$OS" = "Darwin" ]; then
@@ -98,4 +98,4 @@ printf "\n\033[32mAll set!\033[0m\n"
 echo "  Your team folder: $DIR"
 have code && code "$DIR/imc-prosperity-5"
 (open "$SITE" 2>/dev/null || xdg-open "$SITE" 2>/dev/null) &
-echo "  Next time, in a terminal:  willy  (lists every command)   ·   willy run update  (get the latest)"
+echo "  Next time, in a terminal:  willy  (lists every command)   ·   willy update  (get the latest)"

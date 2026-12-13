@@ -90,7 +90,7 @@ function WingetInstall($id, $name) {
   $w = (Get-Command willy -ErrorAction SilentlyContinue).Source
   if (-not $w) { $w = Join-Path $env:USERPROFILE ".local\bin\willy.exe" }
   & $w run worker --autostart on 2>$null | Out-Null
-  Ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy run worker --stop)"
+  Ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy worker --stop)"
 
   Step 6 "VS Code (editor) and its Python + Jupyter extensions"
   if (-not (Have code)) { WingetInstall "Microsoft.VisualStudioCode" "VS Code (https://code.visualstudio.com)" | Out-Null }
@@ -109,5 +109,5 @@ function WingetInstall($id, $name) {
   Write-Host "  Opening VS Code and the team site..."
   if (Have code) { code (Join-Path $Folder "imc-prosperity-5") }
   Start-Process $Site
-  Write-Host "  Next time, in a terminal:  willy  (lists every command)   ·   willy run update  (get the latest)"
+  Write-Host "  Next time, in a terminal:  willy  (lists every command)   ·   willy update  (get the latest)"
 }

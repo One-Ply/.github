@@ -22,7 +22,7 @@ Each round we write one Python trader, backtest it, analyse it on our team site 
    Click **Yes** / **Allow** / **Log in** whenever a window asks. When it says **All set!**, VS Code and
    the team site open by themselves.
 
-Stuck? Run `willy run doctor`: it says exactly what to fix. Still stuck? Post a screenshot in Discord.
+Stuck? Run `willy doctor`: it says exactly what to fix. Still stuck? Post a screenshot in Discord.
 
 ## Tailscale: what it is and how to join
 
@@ -43,7 +43,7 @@ were all on the same Wi-Fi, from anywhere: home, uni, a café.
 - **Cost and limits:** free (Tailscale's Personal plan, up to 6 people). Your devices are only visible to
   the team network's members.
 - **On or off:** it's a small app (system tray on Windows, menu bar on Mac). It should be **on** (connected)
-  whenever you want the team site or want `willy run bt` to upload. It starts with your computer.
+  whenever you want the team site or want `willy bt` to upload. It starts with your computer.
 
 ### How to join (step by step)
 
@@ -56,7 +56,7 @@ were all on the same Wi-Fi, from anywhere: home, uni, a café.
    - **Mac:** the Tailscale app opens. Allow it if macOS asks (System Settings may ask you to approve a
      "VPN configuration": click **Allow**), then click **Log in**.
 4. **Check it worked:** the Tailscale icon shows **Connected**, and the team site opens:
-   [prosperity.tailb04e6a.ts.net](https://prosperity.tailb04e6a.ts.net). Or run `willy run doctor`: both
+   [prosperity.tailb04e6a.ts.net](https://prosperity.tailb04e6a.ts.net). Or run `willy doctor`: both
    Tailscale lines should be ✓.
 
 **If something goes wrong:**
@@ -83,13 +83,13 @@ Six people maximum on the free plan, and the team server doesn't count as a pers
 
 | You want to… | Type |
 |---|---|
-| get the team's latest code and docs | `willy run update` |
-| start a new trader | `willy run new r1_my_idea` |
-| backtest it (then it asks to share it with the team) | `willy run bt traders/r1_my_idea.py 1` |
+| get the team's latest code and docs | `willy update` |
+| start a new trader | `willy new r1_my_idea` |
+| backtest it (then it asks to share it with the team) | `willy bt traders/r1_my_idea.py 1` |
 | look at results and market data | `willy site` |
-| try many parameter values at once, on everyone's laptops | `willy run sweep traders/r1_my_idea.py 1 -p KELP.edge=1,2,3` |
-| run one backtest on someone else's laptop | `willy run bt traders/r1_my_idea.py 1 --remote` |
-| check your setup when something breaks | `willy run doctor` |
+| try many parameter values at once, on everyone's laptops | `willy sweep traders/r1_my_idea.py 1 -p KELP.edge=1,2,3` |
+| run one backtest on someone else's laptop | `willy bt traders/r1_my_idea.py 1 --remote` |
+| check your setup when something breaks | `willy doctor` |
 | see every command | `willy` |
 
 ## Sharing computer power
@@ -99,14 +99,14 @@ sweep, free laptops on the team network pick up the backtests and send the resul
 (**Workers & sweeps** page: live progress, a heatmap, and the most robust settings outlined).
 - It runs at **low priority**, uses **at most half your CPU cores**, and **pauses when your laptop is busy**, so it
   won't slow you down while you code.
-- `willy run worker --status` shows who's online. `willy run worker --stop` stops yours;
-  `willy run worker --autostart off` stops it starting with your laptop.
+- `willy worker --status` shows who's online. `willy worker --stop` stops yours;
+  `willy worker --autostart off` stops it starting with your laptop.
 
 ## How we play a round
 
 1. **Read the brief twice.** Position limits and IMC's hints are often the whole edge.
 2. **Look before modelling.** Open the round in the site's *Advanced analytics*: it says what each product is (stable, mean-reverting, trending, option, basket…) and what to try first.
-3. **Write the strategy** in a copy of the blueprint (`willy run new`), backtest, and check the *fills*, not just the PnL.
+3. **Write the strategy** in a copy of the blueprint (`willy new`), backtest, and check the *fills*, not just the PnL.
 4. **Distrust great backtests.** Check results hold on a day you didn't tune on. Most "amazing" relationships aren't real.
 5. **Submit early, then improve.** Write what we submitted and why in `prosperity-research/rounds/`.
 
@@ -124,4 +124,4 @@ sweep, free laptops on the team network pick up the backtests and send the resul
 
 - A trader is **one self-contained file**: only the standard library and `datamodel`. That's how IMC runs it.
 - **Never commit passwords, tokens or webhook links.**
-- Pull before you start (`willy run update`) and commit small, often, with a clear message.
+- Pull before you start (`willy update`) and commit small, often, with a clear message.
