@@ -5,9 +5,9 @@ Each round we write one Python trader, backtest it, analyse it on our team site 
 
 ## Get set up (once, about 10 minutes, no tech knowledge needed)
 
-1. **Accept two invites** (check your email):
-   - **GitHub:** join the One-Ply organisation ([github.com/One-Ply](https://github.com/One-Ply)).
-   - **Tailscale:** join the team network. Sign in **with GitHub** when it asks.
+1. **Accept two invites** (check your email; ask in Discord if you haven't got them):
+   - **GitHub:** join the One-Ply organisation ([github.com/One-Ply](https://github.com/One-Ply)). This gives you the code.
+   - **Tailscale:** join our team network. This gives you the team site. Details [below](#tailscale-what-it-is-and-how-to-join).
 2. **Paste one line** and wait. It installs everything (Git, Python, Tailscale, VS Code, our `willy`
    tool), connects you to the team network, downloads our repos and checks it all works. No questions.
 
@@ -23,6 +23,57 @@ Each round we write one Python trader, backtest it, analyse it on our team site 
    the team site open by themselves.
 
 Stuck? Run `willy run doctor`: it says exactly what to fix. Still stuck? Post a screenshot in Discord.
+
+## Tailscale: what it is and how to join
+
+### What is it?
+
+Tailscale makes a **private network just for our team's devices**, like a group chat but for computers.
+Once your laptop is on it, it can reach our **team server** (and the other teammates' machines) as if we
+were all on the same Wi-Fi, from anywhere: home, uni, a café.
+
+- **Why we use it:** our team site (every backtest, the round data, the analytics) lives on a server that is
+  **not on the public internet**. Only devices in our Tailscale network can open it. So nobody else can see
+  our work, and you never need a password or token for it: the site knows who you are because Tailscale
+  told it.
+- **Later:** it lets us spread big backtest runs across everyone's laptops, because the machines can talk to
+  each other directly.
+- **What it does *not* do:** it isn't a VPN that sends all your internet traffic somewhere. Your normal
+  browsing, Netflix, uni Wi-Fi etc. are untouched. It only carries traffic **between our team's devices**.
+- **Cost and limits:** free (Tailscale's Personal plan, up to 6 people). Your devices are only visible to
+  the team network's members.
+- **On or off:** it's a small app (system tray on Windows, menu bar on Mac). It should be **on** (connected)
+  whenever you want the team site or want `willy run bt` to upload. It starts with your computer.
+
+### How to join (step by step)
+
+1. **Get the invite.** An admin (Alex) sends you a Tailscale invite, by email or as a link in Discord.
+2. **Open the invite link** and click **Accept / Join**. When it asks how to sign in, choose **GitHub**
+   and use **the same GitHub account** you use for One-Ply. That's how the team site will show your name.
+3. **That's it for the website part.** The one-line installer (step 2 above) then installs the Tailscale
+   app and opens its sign-in. Pick **GitHub** again, click **Connect**, and you're in.
+   - **Windows:** a browser tab opens by itself.
+   - **Mac:** the Tailscale app opens. Allow it if macOS asks (System Settings may ask you to approve a
+     "VPN configuration": click **Allow**), then click **Log in**.
+4. **Check it worked:** the Tailscale icon shows **Connected**, and the team site opens:
+   [prosperity.tailb04e6a.ts.net](https://prosperity.tailb04e6a.ts.net). Or run `willy run doctor`: both
+   Tailscale lines should be ✓.
+
+**If something goes wrong:**
+- *"The site won't load"* → open the Tailscale app and check it says Connected. If it says Logged out, log in
+  with GitHub.
+- *"You need an invite / no access"* → you signed in with a different account (e.g. Google instead of GitHub),
+  or the invite wasn't accepted. Log out in the Tailscale app and sign in with the invited GitHub account.
+- *Uni computer that won't let you install apps* → use your own laptop; lab machines usually block it.
+
+### For admins: inviting someone
+
+1. Go to [login.tailscale.com](https://login.tailscale.com) → **Users** → **Invite users**.
+2. Enter their email (or copy the invite link and send it in Discord).
+3. When they've joined, they appear under **Users**, and their laptops under **Machines** (with an owner
+   column). Remove someone from **Users**, and remove a device from **Machines** → ⋯ → Remove.
+
+Six people maximum on the free plan, and the team server doesn't count as a person.
 
 ## Every day
 
