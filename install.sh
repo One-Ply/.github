@@ -78,6 +78,7 @@ uv tool install --editable . --force -q >/dev/null 2>&1
 uv tool update-shell >/dev/null 2>&1 || true
 uv sync -q
 have willy && ok "willy installed" || warn "willy installed; it works in a NEW Terminal"
+"$HOME/.local/bin/willy" run worker --autostart on >/dev/null 2>&1 && ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy run worker --stop)"
 
 step 6 "VS Code (editor) and its Python + Jupyter extensions"
 if [ "$OS" = "Darwin" ]; then

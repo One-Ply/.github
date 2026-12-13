@@ -87,8 +87,20 @@ Six people maximum on the free plan, and the team server doesn't count as a pers
 | start a new trader | `willy run new r1_my_idea` |
 | backtest it (then it asks to share it with the team) | `willy run bt traders/r1_my_idea.py 1` |
 | look at results and market data | `willy site` |
+| try many parameter values at once, on everyone's laptops | `willy run sweep traders/r1_my_idea.py 1 -p KELP.edge=1,2,3` |
+| run one backtest on someone else's laptop | `willy run bt traders/r1_my_idea.py 1 --remote` |
 | check your setup when something breaks | `willy run doctor` |
 | see every command | `willy` |
+
+## Sharing computer power
+
+Everyone's laptop has a small **backtest helper** (turned on by the installer). When a teammate runs a
+sweep, free laptops on the team network pick up the backtests and send the results to the team site
+(**Workers & sweeps** page: live progress, a heatmap, and the most robust settings outlined).
+- It runs at **low priority**, uses **at most half your CPU cores**, and **pauses when your laptop is busy**, so it
+  won't slow you down while you code.
+- `willy run worker --status` shows who's online. `willy run worker --stop` stops yours;
+  `willy run worker --autostart off` stops it starting with your laptop.
 
 ## How we play a round
 

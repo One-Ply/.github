@@ -87,6 +87,10 @@ function WingetInstall($id, $name) {
   uv sync -q
   RefreshPath
   if (Have willy) { Ok "willy installed" } else { Warn "willy installed; it works in a NEW terminal" }
+  $w = (Get-Command willy -ErrorAction SilentlyContinue).Source
+  if (-not $w) { $w = Join-Path $env:USERPROFILE ".local\bin\willy.exe" }
+  & $w run worker --autostart on 2>$null | Out-Null
+  Ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy run worker --stop)"
 
   Step 6 "VS Code (editor) and its Python + Jupyter extensions"
   if (-not (Have code)) { WingetInstall "Microsoft.VisualStudioCode" "VS Code (https://code.visualstudio.com)" | Out-Null }
