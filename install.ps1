@@ -81,15 +81,22 @@ function WingetInstall($id, $name) {
   }
 
   Step 5 "willy and the Python packages (first time: a few minutes)"
-  Set-Location (Join-Path $Folder "imc-prosperity-5")
-  uv tool install --editable . --force -q 2>$null | Out-Null
-  uv tool update-shell 2>$null | Out-Null
+  $repo = Join-Path $Folder "imc-prosperity-5"
+  Set-Location $repo
   uv sync -q
+  # The willy command: a small .cmd that runs willy through the project's Python. (uv's per-install willy.exe
+  # gets blocked by Windows Smart App Control because no other computer has that exact file.)
+  uv tool uninstall imc-prosperity-5 2>$null | Out-Null
+  $bin = Join-Path $env:USERPROFILE ".local\bin"
+  New-Item -ItemType Directory -Force -Path $bin | Out-Null
+  Remove-Item (Join-Path $bin "willy.exe") -ErrorAction SilentlyContinue
+  $shim = "@echo off`r`nset `"PYTHONPATH=$repo\tools;%PYTHONPATH%`"`r`n`"$repo\.venv\Scripts\python.exe`" -m willy.cli %*`r`n"
+  Set-Content -Path (Join-Path $bin "willy.cmd") -Value $shim -Encoding ASCII -NoNewline
+  uv tool update-shell 2>$null | Out-Null         # makes sure .local\bin is on PATH
   RefreshPath
   if (Have willy) { Ok "willy installed" } else { Warn "willy installed; it works in a NEW terminal" }
-  $w = (Get-Command willy -ErrorAction SilentlyContinue).Source
-  if (-not $w) { $w = Join-Path $env:USERPROFILE ".local\bin\willy.exe" }
-  & $w run worker --autostart on 2>$null | Out-Null
+  $w = Join-Path $env:USERPROFILE ".local\bin\willy.cmd"
+  & $w worker --autostart on 2>$null | Out-Null
   Ok "backtest helper on: this laptop runs teammates' backtests on spare CPU (stop any time: willy worker --stop)"
 
   Step 6 "VS Code (editor) and its Python + Jupyter extensions"
@@ -100,9 +107,7 @@ function WingetInstall($id, $name) {
   } else { Warn "VS Code not installed (optional)" }
 
   Step 7 "Checking everything"
-  $w = (Get-Command willy -ErrorAction SilentlyContinue).Source
-  if (-not $w) { $w = Join-Path $env:USERPROFILE ".local\bin\willy.exe" }
-  & $w run doctor
+  & (Join-Path $env:USERPROFILE ".local\bin\willy.cmd") doctor
 
   Write-Host "`nAll set!" -ForegroundColor Green
   Write-Host "  Your team folder: $Folder"
